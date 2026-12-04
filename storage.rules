@@ -3,8 +3,8 @@ service firebase.storage {
   match /b/{bucket}/o {
     function admin() {
       return request.auth != null
-        && request.auth.token.roles is list
-        && 'admin' in request.auth.token.roles;
+        && ((request.auth.token.roles is list && 'admin' in request.auth.token.roles)
+          || request.auth.token.email == 'admin@raymi.pe');
     }
     match /public/{allPaths=**} {
       allow read: if true;

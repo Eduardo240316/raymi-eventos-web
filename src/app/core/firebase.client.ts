@@ -21,3 +21,4 @@ export function firestoreDb(): Firestore | null {
   const current = appInstance();
   return current ? getFirestore(current) : null;
 }
+

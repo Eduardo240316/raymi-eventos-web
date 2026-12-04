@@ -7,6 +7,10 @@ service cloud.firestore {
     function manager() { return admin() || hasRole('manager'); }
     function finance() { return admin() || hasRole('finance'); }
     match /servicePackages/{id} { allow read: if true; allow write: if admin(); }
+    match /gallery/{id} {
+      allow read: if true;
+      allow write: if admin() || (signedIn() && request.auth.token.email in ['admin@raymi.pe', 'alarconhuamane@gmail.com']);
+    }
     match /users/{id} { allow read: if admin() || (signedIn() && request.auth.uid == id); allow write: if admin(); }
     match /clients/{document=**} { allow read, write: if manager(); }
     match /bookings/{document=**} { allow read: if manager(); allow write: if admin(); }
