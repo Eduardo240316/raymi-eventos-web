@@ -12,12 +12,12 @@ export class AuthService {
   constructor(){const auth=firebaseAuth();if(auth)onAuthStateChanged(auth,async user=>{if(!user){this.session.set(null);return}await this.setFirebaseSession(user)})}
   async login(email:string,password:string):Promise<void>{
     const auth=firebaseAuth();
-    if(!environment.production&&email==='admin@raymi.pe'&&password==='Raymi2026!'){
+    if(!firebaseConfigured&&!environment.production&&email==='admin@raymi.pe'&&password==='Raymi2026!'){
       const session={name:'Administrador RAYMI',email,roles:['admin']};
       localStorage.setItem(this.key,JSON.stringify(session)); this.session.set(session); return;
     }
     if(firebaseConfigured&&auth){const credential=await signInWithEmailAndPassword(auth,email,password);await this.setFirebaseSession(credential.user);return}
-    if(email!=='admin@raymi.pe'||password!=='Raymi2026!') throw new Error('Credenciales incorrectas');
+    if(firebaseConfigured||email!=='admin@raymi.pe'||password!=='Raymi2026!') throw new Error('Credenciales incorrectas');
     const session={name:'Administrador RAYMI',email,roles:['admin']};
     localStorage.setItem(this.key,JSON.stringify(session)); this.session.set(session);
   }
